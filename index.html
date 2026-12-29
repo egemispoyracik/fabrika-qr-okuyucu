@@ -70,10 +70,37 @@ function baslat() {
     { facingMode: "environment" },
     { fps: 10, qrbox: { width: 220, height: 220 } },
     function(metin) {
-      durdur();
-      document.getElementById("sonuc").textContent =
-        "Okunan QR: " + metin;
-    },
+  durdur();
+
+  var parcalar = metin.split('|');
+
+  if (parcalar.length !== 3) {
+    document.getElementById("sonuc").textContent =
+      "Geçersiz QR kod formatı.";
+    return;
+  }
+
+  var urun = parcalar[0].trim();
+  var lot = parcalar[1].replace(/^LOT:/i, '').trim();
+  var tett = parcalar[2].replace(/^TETT:/i, '').trim();
+
+  if (!/^\d{5}$/.test(lot)) {
+    document.getElementById("sonuc").textContent =
+      "Lot numarası geçersiz.";
+    return;
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tett)) {
+    document.getElementById("sonuc").textContent =
+      "TETT tarihi YYYY-AA-GG formatında olmalıdır.";
+    return;
+  }
+
+  document.getElementById("sonuc").textContent =
+    "Ürün: " + urun +
+    " | Lot: " + lot +
+    " | TETT: " + tett;
+},
     function() {}
   ).then(function() {
     calisiyor = true;
