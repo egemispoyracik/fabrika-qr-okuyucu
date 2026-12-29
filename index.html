@@ -90,9 +90,9 @@ function baslat() {
     return;
   }
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(tett)) {
+  if (!/^\d{2}-\d{2}-\d{4}$/.test(tett)) {
     document.getElementById("sonuc").textContent =
-      "TETT tarihi YYYY-AA-GG formatında olmalıdır.";
+      "TETT tarihi GG-AA-YYYY formatında olmalıdır.";
     return;
   }
 
