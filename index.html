@@ -47,8 +47,7 @@ button {
   <p>Kova etiketindeki QR kodu kameraya gösterin.</p>
 
   <button onclick="baslat()">Kamerayı Aç</button>
-  <button onclick="durdur()">Kamerayı Kapat</button>
-
+<button onclick="sayfayiKapat()">Kamerayı Kapat</button>
   <div id="reader"></div>
   <div id="sonuc">QR kod bekleniyor.</div>
 </div>
@@ -131,13 +130,14 @@ function durdur() {
     scanner.stop().then(function() {
       scanner.clear();
       calisiyor = false;
-      window.close();
-    }).catch(function() {
-      window.close();
+    }).catch(function(hata) {
+      console.log("Kamera durdurulamadı:", hata);
     });
-  } else {
-    window.close();
   }
+}
+
+function sayfayiKapat() {
+  window.close();
 }
 </script>
 </body>
