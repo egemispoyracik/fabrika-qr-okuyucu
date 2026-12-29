@@ -100,6 +100,21 @@ function baslat() {
     "Ürün: " + urun +
     " | Lot: " + lot +
     " | TETT: " + tett;
+
+if (window.opener && !window.opener.closed) {
+  window.opener.postMessage({
+    type: 'FABRIKA_QR_RESULT',
+    urun: urun,
+    lot: lot,
+    tett: tett
+  }, '*');
+
+  document.getElementById("sonuc").textContent +=
+    " | Ana sisteme gönderildi.";
+} else {
+  document.getElementById("sonuc").textContent +=
+    " | Ana sistem bağlantısı bulunamadı.";
+}
 },
     function() {}
   ).then(function() {
