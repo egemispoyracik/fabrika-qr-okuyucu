@@ -131,7 +131,12 @@ function durdur() {
     scanner.stop().then(function() {
       scanner.clear();
       calisiyor = false;
+      window.close();
+    }).catch(function() {
+      window.close();
     });
+  } else {
+    window.close();
   }
 }
 </script>
