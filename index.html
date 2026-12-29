@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrika QR Okuyucu</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f3f4f6;
+  text-align: center;
+}
+.container {
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+button {
+  padding: 14px 20px;
+  margin: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #1677d2;
+  color: white;
+  font-size: 16px;
+}
+#reader {
+  width: 100%;
+  margin-top: 20px;
+}
+#sonuc {
+  margin-top: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Fabrika QR Okuyucu</h2>
+  <p>Kova etiketindeki QR kodu kameraya gösterin.</p>
+
+  <button onclick="baslat()">Kamerayı Aç</button>
+  <button onclick="durdur()">Kamerayı Kapat</button>
+
+  <div id="reader"></div>
+  <div id="sonuc">QR kod bekleniyor.</div>
+</div>
+
+<script>
+var scanner = null;
+var calisiyor = false;
+
+function baslat() {
+  if (!navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia) {
+    alert("Tarayıcı kamera erişimini desteklemiyor.");
+    return;
+  }
+
+  scanner = new Html5Qrcode("reader");
+
+  scanner.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: { width: 220, height: 220 } },
+    function(metin) {
+      durdur();
+      document.getElementById("sonuc").textContent =
+        "Okunan QR: " + metin;
+    },
+    function() {}
+  ).then(function() {
+    calisiyor = true;
+  }).catch(function(hata) {
+    alert("Kamera açılamadı: " + hata);
+  });
+}
+
+function durdur() {
+  if (scanner && calisiyor) {
+    scanner.stop().then(function() {
+      scanner.clear();
+      calisiyor = false;
+    });
+  }
+}
+</script>
+</body>
+</html>
